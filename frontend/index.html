@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GodotPilot — Agentic MCP Dashboard</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <!-- COLUMN 1: Left Navigation Sidebar -->
+      <aside class="glass-panel sidebar">
+        <div class="brand">
+          <span class="brand-dot"></span>
+          <span>GODOTPILOT</span>
+        </div>
+
+        <button id="new-chat-btn" class="pill-btn primary-btn">+ New Session</button>
+
+        <div class="menu-label">MAIN MENU</div>
+        <nav class="nav-list">
+          <button class="nav-item active" data-tab="chat">
+            <span>💬</span> Chat &amp; Commands
+          </button>
+          <button class="nav-item" data-tab="health">
+            <span>🩺</span> Agent Health
+          </button>
+        </nav>
+
+        <div class="sidebar-footer glass-card">
+          <div class="footer-title">Godot 4.8 + MCP</div>
+          <div class="footer-sub" id="sidebar-bridge-status">Checking bridge...</div>
+        </div>
+      </aside>
+
+      <!-- COLUMN 2: Agents / Command Threads -->
+      <section class="glass-panel threads-col">
+        <div class="col-header">
+          <h2>Agents</h2>
+        </div>
+        <div class="search-box">
+          <input id="agent-search" type="text" placeholder="Search agents..." />
+        </div>
+        <div class="section-divider">Active Pipeline</div>
+        <div id="agent-list" class="agent-list"></div>
+      </section>
+
+      <!-- COLUMN 3: Main Stage (Chat Tab OR Health Tab) -->
+      <main class="glass-panel main-stage">
+        <!-- TAB A: Chat & Commands -->
+        <div id="tab-chat" class="tab-view active">
+          <header class="stage-header">
+            <div class="avatar-badge">GP</div>
+            <div>
+              <h3 id="active-agent-name">GodotPilot Orchestrator</h3>
+              <p class="muted">Connected via Google ADK → MCP → Godot 4.8</p>
+            </div>
+          </header>
+
+          <div id="chat-messages" class="chat-messages"></div>
+
+          <form id="chat-form" class="chat-composer">
+            <input
+              id="chat-input"
+              type="text"
+              placeholder="Type a Godot command (e.g., Create a Coin scene and test it)..."
+              autocomplete="off"
+            />
+            <button type="submit" class="send-btn" title="Send">➤</button>
+          </form>
+        </div>
+
+        <!-- TAB B: Separate Agent Health Check Tab -->
+        <div id="tab-health" class="tab-view">
+          <header class="stage-header spread">
+            <div>
+              <h3>AI Agents &amp; MCP Health Check</h3>
+              <p class="muted">Live diagnostics for Godot Bridge, MCP Server, Gemini &amp; Git</p>
+            </div>
+            <button id="refresh-health-btn" class="pill-btn">↻ Refresh</button>
+          </header>
+
+          <div id="health-grid" class="health-grid"></div>
+        </div>
+      </main>
+
+      <!-- COLUMN 4: Right Project Selector, Quick Actions & Tool Log -->
+      <aside class="glass-panel inspector-col">
+        <div class="profile-card glass-card">
+          <div class="avatar-badge large">G4</div>
+          <div>
+            <div class="profile-name" id="active-project-name">testing-mcp</div>
+            <div class="muted">127.0.0.1:6505</div>
+          </div>
+        </div>
+
+        <div class="menu-label">GODOT PROJECT FOLDER</div>
+        <form id="project-form" class="project-form">
+          <input
+            id="project-path-input"
+            type="text"
+            placeholder="C:\path\to\godot\project"
+            autocomplete="off"
+          />
+          <button type="submit" class="pill-btn">Load</button>
+        </form>
+        <div id="project-status" class="muted" style="margin-top:6px;"></div>
+
+        <div class="menu-label">QUICK COMMANDS</div>
+        <div class="quick-actions">
+          <button class="action-row" data-prompt="Run godot_ping and godot_get_project_info.">
+            <span>⚡ Ping Godot</span><span>›</span>
+          </button>
+          <button class="action-row" data-prompt="Scan the project and summarize scenes and scripts.">
+            <span>📁 Scan Project</span><span>›</span>
+          </button>
+          <button class="action-row" data-prompt="Run godot_run_project on the active scene.">
+            <span>▶ Smoke Test</span><span>›</span>
+          </button>
+          <button class="action-row" data-prompt="Check godot_git_status and create a checkpoint.">
+            <span>🛡️ Git Checkpoint</span><span>›</span>
+          </button>
+        </div>
+
+        <div class="menu-label">RECENT MCP TOOLS</div>
+        <div id="tool-log" class="tool-log">
+          <div class="muted">No tool calls yet.</div>
+        </div>
+      </aside>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
