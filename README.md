@@ -1,17 +1,7 @@
 <a id="top"></a>
 
-<h1 align="center">GodotPilot</h1>
-
 <p align="center">
-  <strong>Write GDScript. Test it in Godot.</strong>
-</p>
-
-<p align="center">
-  <a href="https://godotengine.org/"><img src="https://img.shields.io/badge/Godot-4.8-478CBF?style=flat-square&amp;logo=godotengine&amp;logoColor=white" alt="Godot 4.8"></a>
-  <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.11%2B-3776AB?style=flat-square&amp;logo=python&amp;logoColor=white" alt="Python 3.11+"></a>
-  <a href="https://google.github.io/adk-docs/"><img src="https://img.shields.io/badge/Google_ADK-Gemini-6366DF?style=flat-square&amp;logo=googlegemini&amp;logoColor=white" alt="Google ADK and Gemini"></a>
-  <a href="#mcp-tools"><img src="https://img.shields.io/badge/MCP-17_tools-078674?style=flat-square" alt="17 MCP tools"></a>
-  <a href="frontend/"><img src="https://img.shields.io/badge/TypeScript-Vite-356CAC?style=flat-square&amp;logo=typescript&amp;logoColor=white" alt="TypeScript and Vite"></a>
+  <img src="Documentation/readme/godotpilot.svg" width="100%" alt="GodotPilot — AI assistant for Godot 4.x. Write GDScript. Test it in Godot.">
 </p>
 
 <p align="center">
@@ -280,5 +270,6 @@ python testing/test_phase3.py
   <a href="https://github.com/gothicdream"><strong>@gothicdream</strong></a> &nbsp;·&nbsp;
   <a href="https://github.com/gothicdream/Gadot-AI-agents/issues">Report an issue</a> &nbsp;·&nbsp;
   <a href="https://github.com/gothicdream/Gadot-AI-agents/pulls">Pull requests</a>
-  &nbsp;·&nbsp; <a href="#top">Back to top ↑</a>
 </p>
+
+<a href="#top"><img src="Documentation/readme/back-to-top.svg" alt="Back to top" width="100%"></a>
